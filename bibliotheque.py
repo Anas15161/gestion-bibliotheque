@@ -25,11 +25,16 @@ class Bibliotheque:
         if not trouve:
             print(f"Aucun livre trouvé avec le titre '{titre}'.")
 
+    def compter_livres(self):
+        total = len(self.livres)
+        print(f"\nNombre total de livres dans la bibliothèque : {total}")
+        return total
+
 if __name__ == "__main__":
     biblio = Bibliotheque()
-    print("--- Test de la bibliothèque (Partie 2) ---")
+    print("--- Test de la bibliothèque (Partie 3) ---")
     biblio.ajouter_livre("L'Étranger", "Albert Camus")
     biblio.ajouter_livre("Le Petit Prince", "Antoine de Saint-Exupéry")
     biblio.afficher_livres()
     biblio.rechercher_livre("Étranger")
-    biblio.rechercher_livre("Germinal")
+    biblio.compter_livres()
