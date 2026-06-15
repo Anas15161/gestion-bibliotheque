@@ -15,9 +15,21 @@ class Bibliotheque:
             for i, livre in enumerate(self.livres, 1):
                 print(f"{i}. {livre['titre']} - {livre['auteur']}")
 
+    def rechercher_livre(self, titre):
+        print(f"\n--- Recherche du livre : '{titre}' ---")
+        trouve = False
+        for livre in self.livres:
+            if titre.lower() in livre['titre'].lower():
+                print(f"Trouvé : {livre['titre']} par {livre['auteur']}")
+                trouve = True
+        if not trouve:
+            print(f"Aucun livre trouvé avec le titre '{titre}'.")
+
 if __name__ == "__main__":
     biblio = Bibliotheque()
-    print("--- Test de la bibliothèque (Partie 1) ---")
+    print("--- Test de la bibliothèque (Partie 2) ---")
     biblio.ajouter_livre("L'Étranger", "Albert Camus")
     biblio.ajouter_livre("Le Petit Prince", "Antoine de Saint-Exupéry")
     biblio.afficher_livres()
+    biblio.rechercher_livre("Étranger")
+    biblio.rechercher_livre("Germinal")
