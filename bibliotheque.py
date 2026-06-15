@@ -30,11 +30,23 @@ class Bibliotheque:
         print(f"\nNombre total de livres dans la bibliothèque : {total}")
         return total
 
+    def supprimer_livre(self, titre):
+        print(f"\n--- Suppression du livre : '{titre}' ---")
+        initial_count = len(self.livres)
+        self.livres = [l for l in self.livres if l['titre'].lower() != titre.lower()]
+        if len(self.livres) < initial_count:
+            print(f"Livre '{titre}' supprimé avec succès !")
+        else:
+            print(f"Livre '{titre}' non trouvé dans la bibliothèque.")
+
 if __name__ == "__main__":
     biblio = Bibliotheque()
-    print("--- Test de la bibliothèque (Partie 4 - Résolu) ---")
+    print("--- Test de la bibliothèque (Partie 6 - Collab) ---")
     biblio.ajouter_livre("L'Étranger", "Albert Camus")
     biblio.ajouter_livre("Le Petit Prince", "Antoine de Saint-Exupéry")
     biblio.afficher_livres()
     biblio.rechercher_livre("Étranger")
+    biblio.compter_livres()
+    biblio.supprimer_livre("L'Étranger")
+    biblio.afficher_livres()
     biblio.compter_livres()
