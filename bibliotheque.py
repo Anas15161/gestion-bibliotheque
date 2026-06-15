@@ -11,7 +11,7 @@ class Bibliotheque:
         if not self.livres:
             print("La bibliothèque est vide.")
         else:
-            print(">>> Bibliothèque - Livres Disponibles <<<")
+            print("=== CATALOGUE - Livres Disponibles ===")
             for i, livre in enumerate(self.livres, 1):
                 print(f"{i}. {livre['titre']} - {livre['auteur']}")
 
@@ -32,7 +32,7 @@ class Bibliotheque:
 
 if __name__ == "__main__":
     biblio = Bibliotheque()
-    print("--- Test de la bibliothèque (Partie 4 - Main) ---")
+    print("--- Test de la bibliothèque (Partie 4 - Résolu) ---")
     biblio.ajouter_livre("L'Étranger", "Albert Camus")
     biblio.ajouter_livre("Le Petit Prince", "Antoine de Saint-Exupéry")
     biblio.afficher_livres()
